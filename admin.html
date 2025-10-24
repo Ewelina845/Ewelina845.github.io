@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Админка — Knitted stories</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <style>
+    body{background:#f6f6f6}
+    .sidebar{min-height:100vh}
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="row">
+      <aside class="col-12 col-md-3 col-lg-2 bg-secondary-subtle sidebar p-3">
+        <h5 class="fw-bold mb-3">Каталог</h5>
+        <div class="list-group">
+          <a class="list-group-item list-group-item-action active" data-bs-toggle="tab" href="#products">Товары</a>
+          <a class="list-group-item list-group-item-action" data-bs-toggle="tab" href="#discounts">Скидки</a>
+          <a class="list-group-item list-group-item-action" data-bs-toggle="tab" href="#brands">Производители</a>
+          <a class="list-group-item list-group-item-action" data-bs-toggle="tab" href="#categories">Категории</a>
+          <a class="list-group-item list-group-item-action" data-bs-toggle="tab" href="#attrs">Характеристики</a>
+          <a class="list-group-item list-group-item-action" data-bs-toggle="tab" href="#import">Импорт/Экспорт</a>
+        </div>
+      </aside>
+      <main class="col-12 col-md-9 col-lg-10 p-4">
+        <div class="tab-content">
+          <!-- Products CRUD -->
+          <section class="tab-pane fade show active" id="products">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 class="m-0">Товары</h3>
+              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#productModal">Добавить</button>
+            </div>
+            <table class="table table-hover align-middle">
+              <thead><tr><th>#</th><th>Название</th><th>Цена</th><th>Категория</th><th class="text-end">Действия</th></tr></thead>
+              <tbody id="productRows">
+                <tr><td>1</td><td>Зайчик вязаная игрушка</td><td>1054</td><td>Игрушки</td><td class="text-end"><button class="btn btn-sm btn-outline-secondary" data-action="edit">Изменить</button> <button class="btn btn-sm btn-outline-danger" data-action="delete">Удалить</button></td></tr>
+                <tr><td>2</td><td>Katia Cotton-Merino Glam</td><td>945</td><td>Пряжа</td><td class="text-end"><button class="btn btn-sm btn-outline-secondary" data-action="edit">Изменить</button> <button class="btn btn-sm btn-outline-danger" data-action="delete">Удалить</button></td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Discounts CRUD -->
+          <section class="tab-pane fade" id="discounts">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 class="m-0">Скидки</h3>
+              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#discountModal">Добавить</button>
+            </div>
+            <table class="table table-hover align-middle"><thead><tr><th>#</th><th>Название</th><th>%</th><th class="text-end">Действия</th></tr></thead><tbody><tr><td>1</td><td>Зимняя распродажа</td><td>15</td><td class="text-end"><button class="btn btn-sm btn-outline-secondary">Изменить</button> <button class="btn btn-sm btn-outline-danger">Удалить</button></td></tr></tbody></table>
+          </section>
+
+          <!-- Brands CRUD -->
+          <section class="tab-pane fade" id="brands">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 class="m-0">Производители</h3>
+              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#brandModal">Добавить</button>
+            </div>
+            <table class="table table-hover align-middle"><thead><tr><th>#</th><th>Название</th><th class="text-end">Действия</th></tr></thead><tbody><tr><td>1</td><td>BC Garn</td><td class="text-end"><button class="btn btn-sm btn-outline-secondary">Изменить</button> <button class="btn btn-sm btn-outline-danger">Удалить</button></td></tr></tbody></table>
+          </section>
+
+          <!-- Categories CRUD -->
+          <section class="tab-pane fade" id="categories">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 class="m-0">Категории</h3>
+              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#categoryModal">Добавить</button>
+            </div>
+            <table class="table table-hover align-middle"><thead><tr><th>#</th><th>Название</th><th class="text-end">Действия</th></tr></thead><tbody><tr><td>1</td><td>Пряжа</td><td class="text-end"><button class="btn btn-sm btn-outline-secondary">Изменить</button> <button class="btn btn-sm btn-outline-danger">Удалить</button></td></tr></tbody></table>
+          </section>
+
+          <!-- Attributes CRUD -->
+          <section class="tab-pane fade" id="attrs">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 class="m-0">Характеристики</h3>
+              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#attrModal">Добавить</button>
+            </div>
+            <table class="table table-hover align-middle"><thead><tr><th>#</th><th>Название</th><th>Тип</th><th class="text-end">Действия</th></tr></thead><tbody><tr><td>1</td><td>Цвет</td><td>Справочник</td><td class="text-end"><button class="btn btn-sm btn-outline-secondary">Изменить</button> <button class="btn btn-sm btn-outline-danger">Удалить</button></td></tr></tbody></table>
+          </section>
+
+          <!-- Import/Export -->
+          <section class="tab-pane fade" id="import">
+            <h3>Импорт/Экспорт</h3>
+            <div class="card"><div class="card-body">
+              <div class="row g-3 align-items-center">
+                <div class="col-auto"><label class="col-form-label">Импорт CSV</label></div>
+                <div class="col-auto"><input class="form-control" type="file" /></div>
+                <div class="col-auto"><button class="btn btn-outline-primary">Загрузить</button></div>
+              </div>
+              <hr/>
+              <button class="btn btn-outline-secondary">Экспортировать товары в CSV</button>
+            </div></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Товар</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <form class="row g-3">
+            <div class="col-12 col-md-8"><label class="form-label">Название<input class="form-control"/></label></div>
+            <div class="col-12 col-md-4"><label class="form-label">Цена<input class="form-control" type="number"/></label></div>
+            <div class="col-12 col-md-6"><label class="form-label">Категория<select class="form-select"><option>Игрушки</option><option>Пряжа</option></select></label></div>
+            <div class="col-12 col-md-6"><label class="form-label">Бренд<select class="form-select"><option>BC Garn</option><option>Lang</option></select></label></div>
+            <div class="col-12"><label class="form-label">Описание<textarea class="form-control" rows="4"></textarea></label></div>
+          </form>
+        </div>
+        <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button><button class="btn btn-primary" data-bs-dismiss="modal">Сохранить</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="discountModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content"><div class="modal-header"><h5 class="modal-title">Скидка</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><label class="form-label">Название<input class="form-control"/></label><label class="form-label">Процент<input type="number" class="form-control"/></label></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button><button class="btn btn-primary" data-bs-dismiss="modal">Сохранить</button></div></div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="brandModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content"><div class="modal-header"><h5 class="modal-title">Бренд</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><label class="form-label">Название<input class="form-control"/></label></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button><button class="btn btn-primary" data-bs-dismiss="modal">Сохранить</button></div></div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="categoryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content"><div class="modal-header"><h5 class="modal-title">Категория</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><label class="form-label">Название<input class="form-control"/></label></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button><button class="btn btn-primary" data-bs-dismiss="modal">Сохранить</button></div></div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="attrModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content"><div class="modal-header"><h5 class="modal-title">Характеристика</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><label class="form-label">Название<input class="form-control"/></label><label class="form-label">Тип<select class="form-select"><option>Текст</option><option>Число</option><option>Справочник</option></select></label></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button><button class="btn btn-primary" data-bs-dismiss="modal">Сохранить</button></div></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
